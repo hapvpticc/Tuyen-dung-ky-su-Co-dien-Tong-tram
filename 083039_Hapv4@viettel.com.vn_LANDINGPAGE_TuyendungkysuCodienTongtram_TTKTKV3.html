@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển dụng Kỹ sư Cơ điện - Viettel Networks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --viettel-red: #E30613;
+            --dark-bg: #0A0A0A;
+            --text-gray: #4A4A4A;
+            --light-gray: #F4F4F4;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--dark-bg);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            z-index: 1000;
+        }
+        .logo { font-weight: 900; color: var(--viettel-red); font-size: 1.4rem; letter-spacing: -1px; }
+        .menu { display: flex; gap: 25px; }
+        .menu a { text-decoration: none; color: var(--dark-bg); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+        .menu a:hover { color: var(--viettel-red); }
+        .btn-cta-nav { background: var(--viettel-red); color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; transition: opacity 0.3s; }
+        .btn-cta-nav:hover { opacity: 0.9; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558444479-c84825927362?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 140px 8%;
+            text-align: left;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .eyebrow { color: var(--viettel-red); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; }
+        .hero h1 { font-size: 3.5rem; margin: 0 0 20px 0; line-height: 1.1; font-weight: 900; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 35px; opacity: 0.9; }
+
+        /* Section Global */
+        section { padding: 90px 8%; }
+        h2 { font-size: 2.2rem; margin-bottom: 40px; position: relative; padding-bottom: 15px; }
+        h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; background: var(--viettel-red); }
+
+        /* General Info Grid */
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            border-bottom: 4px solid #eee;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--viettel-red); }
+        .card h3 { color: var(--viettel-red); margin-top: 0; font-size: 1.1rem; text-transform: uppercase; }
+        .card p { font-size: 1.2rem; font-weight: bold; margin-bottom: 0; }
+
+        /* Job Desc & Requirements */
+        .job-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .bg-light { background: var(--light-gray); }
+        .list-style { list-style: none; padding: 0; }
+        .list-style li { margin-bottom: 18px; padding-left: 30px; position: relative; font-size: 1.05rem; }
+        .list-style li::before { content: '→'; position: absolute; left: 0; color: var(--viettel-red); font-weight: bold; }
+
+        /* CTA Box */
+        .cta-box {
+            background: var(--viettel-red);
+            color: white;
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .cta-box h2::after { display: none; }
+        .cta-box h2 { padding: 0; margin-bottom: 20px; color: white; }
+        .cta-box p { font-size: 1.1rem; margin-bottom: 10px; }
+        .deadline { background: white; color: var(--viettel-red); display: inline-block; padding: 10px 25px; border-radius: 50px; font-weight: 900; margin-top: 20px; }
+
+        /* Footer */
+        footer { background: var(--dark-bg); color: rgba(255,255,255,0.6); padding: 50px 8%; text-align: center; font-size: 0.9rem; }
+        footer strong { color: white; }
+
+        /* Mobile */
+        @media (max-width: 992px) {
+            .job-content { grid-template-columns: 1fr; gap: 40px; }
+            .hero h1 { font-size: 2.5rem; }
+            .menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VIETTEL NETWORKS</div>
+        <div class="menu">
+            <a href="#info">Yêu cầu chung</a>
+            <a href="#job">Mô tả & Kỹ năng</a>
+            <a href="#apply">Cách ứng tuyển</a>
+        </div>
+        <a href="#apply" class="btn-cta-nav">Ứng tuyển ngay</a>
+    </nav>
+
+    <header class="hero">
+        <div class="eyebrow">TTKTKV3 THÔNG BÁO TUYỂN DỤNG</div>
+        <h1>KỸ SƯ CƠ ĐIỆN<br>TỔNG TRẠM</h1>
+        <p>Gia nhập đơn vị nòng cốt vận hành hạ tầng mạng lưới tại 02 Tổng trạm mới khu vực HHT và Tân Phú Trung. Cơ hội bứt phá sự nghiệp tại Viettel.</p>
+        <a href="#apply" class="btn-cta-nav" style="padding: 18px 45px; font-size: 1.1rem; width: fit-content;">Bắt đầu ngay</a>
+    </header>
+
+    <section id="info">
+        <h2>Thông Tin Chung</h2>
+        <div class="grid-info">
+            <div class="card">
+                <h3>Giới tính</h3>
+                <p>Nam / Nữ</p>
+            </div>
+            <div class="card">
+                <h3>Độ tuổi</h3>
+                <p>Dưới 28 tuổi</p>
+            </div>
+            <div class="card">
+                <h3>Bằng cấp</h3>
+                <p>ĐH chính quy loại Khá+</p>
+            </div>
+            <div class="card">
+                <h3>Ngoại ngữ</h3>
+                <p>TOEIC ≥ 550</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="job" class="bg-light">
+        <div class="job-content">
+            <div>
+                <h2>Mô Tả Công Việc</h2>
+                <ul class="list-style">
+                    <li>Trực ca 24/7, giám sát và vận hành hệ thống cơ điện Tổng trạm.</li>
+                    <li>Chịu trách nhiệm chất lượng nguồn điện, UPS, máy phát, điều hòa, PCCC.</li>
+                    <li>Định kỳ rà soát nguy cơ, đánh giá tài nguyên hệ thống.</li>
+                    <li>Nghiên cứu giải pháp công nghệ mới tối ưu chất lượng hạ tầng.</li>
+                    <li>Giám sát triển khai và lắp đặt các hệ thống mới.</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Yêu Cầu Chuyên Môn</h2>
+                <ul class="list-style">
+                    <li>Tốt nghiệp ĐH: Tự động hóa, Hệ thống điện, Điện - Điện tử...</li>
+                    <li>Kiến thức nền tảng tốt về hệ thống AC/DC, Chiller, Ắc quy.</li>
+                    <li>Kỹ năng giải quyết vấn đề và tư duy kỹ thuật chính xác.</li>
+                    <li>Sẵn sàng làm việc theo ca kíp tại các Tổng trạm trọng điểm.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply">
+        <div class="cta-box">
+            <h2>Gia Nhập Đội Ngũ Ngay</h2>
+            <p>Liên hệ: <strong>Ms. Lê Thị Hương — Phòng Tổng hợp</strong></p>
+            <p>Email nội bộ: <strong>Huonglt3</strong></p>
+            <div class="deadline">HẠN CUỐI: 31/05/2026</div>
+            <p style="margin-top: 30px; font-style: italic; opacity: 0.8;">"Nếu bạn có người thân phù hợp, hãy giới thiệu ngay!"</p>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>VIETTEL NETWORKS — TỔNG CÔNG TY MẠNG LƯỚI VIETTEL</strong></p>
+        <p>© 2026 TTKTKV3. Tài liệu tuyển dụng nội bộ. Tất cả các quyền được bảo lưu.</p>
+        <p style="margin-top: 10px;">Chính sách bảo mật | Điều khoản sử dụng | Accessibility</p>
+    </footer>
+
+</body>
+</html>
